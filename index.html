@@ -229,8 +229,8 @@ btns.forEach(function(b){b.addEventListener('click',function(){
 (function(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
  var SPEED=1; /* 2 = twice as fast */
- var sel='.brand,nav ul,.kicker,.hero h1,.role,.hero .btn,.photo,.chart,.stat,section h2,section p,.tl article,.filters,.card,.cols h3,.chips li,.list li,#contact .btn';
- var els=[].slice.call(document.querySelectorAll(sel)),queue=[],done=false,timers=[];
+ var sel='.brand,nav ul,.kicker,.hero h1,.role,.hero .btn,.photo,.chart,.stat';
+ var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){var r=e.getBoundingClientRect();return r.width&&r.top<innerHeight&&r.bottom>0}),queue=[],done=false,timers=[];
  var people=[['Analyst','#F2C266'],['Modeller','#5FD0AA'],['Designer','#FF9EB5'],['Banker','#8EC5FF']];
  function later(f,ms){timers.push(setTimeout(f,ms/SPEED))}
  function make(tag,cls){var e=document.createElement(tag);e.className=cls;e.setAttribute('aria-hidden','true');document.body.appendChild(e);return e}
